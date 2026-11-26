@@ -14,7 +14,6 @@
       --muted: #5c5c5c;
       --line: #cfcfcf;
       --line-soft: #e6e6e6;
-      --focus: #111111;
       --error: #b3261e;
     }
     * { box-sizing: border-box; }
@@ -24,46 +23,66 @@
       background: var(--bg);
       color: var(--text);
       font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.6;
+      line-height: 1.5;
     }
     main {
-      max-width: 680px;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
+      padding: 16px 16px 40px;
     }
-    .logo {
-      display: block;
-      width: 180px;
-      max-width: 55%;
-      height: auto;
-      margin: 0 0 28px;
-    }
-    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 14px; font-weight: normal; }
-    p { margin: 0 0 14px; }
-    .intro { font-size: 18px; }
+
+    /* Cabeçalho: logo e título na mesma linha, para ganhar altura */
+    .topo { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .logo { display: block; width: 96px; height: auto; flex: none; }
+    h1 { font-size: 22px; line-height: 1.2; margin: 0; font-weight: normal; }
+
+    .intro p { margin: 0 0 9px; font-size: 15px; }
+    .intro p:last-child { margin-bottom: 0; }
 
     .como {
       border: 1px solid var(--line-soft);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin: 28px 0;
+      border-radius: 10px;
+      padding: 0 14px;
+      margin: 14px 0 18px;
     }
-    .como h2 { font-size: 17px; margin: 0 0 8px; }
-    .como ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    .como summary {
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px;
+      padding: 11px 0;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    .como summary::-webkit-details-marker { display: none; }
+    .como summary::after {
+      content: "";
+      width: 8px; height: 8px;
+      border-right: 2px solid #111; border-bottom: 2px solid #111;
+      transform: rotate(45deg);
+      margin: -4px 4px 0 10px;
+      transition: transform .15s;
+    }
+    .como[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+    .como ul { margin: 0 0 12px; padding-left: 18px; color: var(--muted); font-size: 14px; }
     .como li { margin-bottom: 6px; }
     .como li:last-child { margin-bottom: 0; }
 
     form { margin: 0; }
-    .campo { margin-bottom: 22px; }
-    label, .rotulo {
+    .campo { margin: 0 0 14px; padding: 0; border: 0; min-width: 0; }
+    label, legend {
       display: block;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
-      margin-bottom: 6px;
+      margin: 0 0 5px;
+      padding: 0;
     }
     .opcional { font-weight: normal; color: var(--muted); }
-    .dica { display: block; font-size: 14px; color: var(--muted); margin: -2px 0 8px; }
-    input[type="text"], select, textarea {
+    .dica { display: block; font-size: 13px; color: var(--muted); margin: -2px 0 5px; line-height: 1.35; }
+
+    input[type="text"], textarea {
       width: 100%;
       font: inherit;
       font-size: 16px; /* 16px evita o zoom automático no iPhone */
@@ -71,115 +90,138 @@
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 13px 14px;
-      min-height: 48px;
+      padding: 10px 12px;
+      min-height: 44px;
       -webkit-appearance: none;
       appearance: none;
     }
-    select {
-      padding-right: 40px;
-      background-image: linear-gradient(45deg, transparent 50%, #111 50%), linear-gradient(135deg, #111 50%, transparent 50%);
-      background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%;
-      background-size: 6px 6px, 6px 6px;
-      background-repeat: no-repeat;
-    }
-    textarea { min-height: 180px; resize: vertical; line-height: 1.5; }
-    input:focus, select:focus, textarea:focus, button:focus-visible {
+    textarea { min-height: 112px; resize: vertical; line-height: 1.45; }
+    input:focus, textarea:focus, button:focus-visible {
       outline: 3px solid rgba(17, 17, 17, .25);
       outline-offset: 1px;
-      border-color: var(--focus);
+      border-color: #111;
     }
-    .contador { font-size: 13px; color: var(--muted); text-align: right; margin-top: 4px; }
+    .contador { font-size: 12px; color: var(--muted); text-align: right; margin-top: 2px; }
     .invalido { border-color: var(--error) !important; }
-    .msg-erro { color: var(--error); font-size: 14px; margin: 6px 0 0; display: none; }
+    .msg-erro { color: var(--error); font-size: 13px; margin: 5px 0 0; display: none; }
     .msg-erro.ativo { display: block; }
+
+    /* Assunto: três opções lado a lado, em vez de lista suspensa */
+    .chips { display: flex; gap: 8px; }
+    .chip { flex: 1; position: relative; margin: 0; font-weight: normal; }
+    .chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    .chip span {
+      display: block;
+      text-align: center;
+      font-size: 16px;
+      padding: 10px 6px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .chip input:checked + span { background: #111; color: #fff; border-color: #111; }
+    .chip input:focus-visible + span { outline: 3px solid rgba(17, 17, 17, .25); outline-offset: 1px; }
+    .chips.invalido span { border-color: var(--error); }
+
+    .par { display: block; }
 
     /* campo-isca contra robôs: invisível para pessoas */
     .isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
     button {
       font: inherit;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: bold;
       color: #fff;
       background: #111;
       border: 0;
       border-radius: 10px;
-      padding: 14px 28px;
-      min-height: 52px;
+      padding: 12px 24px;
+      min-height: 48px;
       width: 100%;
       cursor: pointer;
     }
     button:disabled { opacity: .55; cursor: default; }
-    @media (min-width: 560px) { button { width: auto; min-width: 220px; } }
 
-    .status { margin-top: 16px; font-size: 15px; min-height: 1.5em; }
+    .status { margin-top: 10px; font-size: 14px; min-height: 1.4em; }
     .status.erro { color: var(--error); }
 
     .sucesso {
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 24px 22px;
+      padding: 20px 18px;
       display: none;
     }
     .sucesso.ativo { display: block; }
-    .sucesso h2 { font-size: 24px; font-weight: normal; margin: 0 0 10px; }
+    .sucesso h2 { font-size: 22px; font-weight: normal; margin: 0 0 8px; }
+    .sucesso p { margin: 0 0 10px; font-size: 15px; }
     .protocolo {
       display: inline-block;
       font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 20px;
+      font-size: 19px;
       letter-spacing: .04em;
       border: 1px dashed var(--line);
       border-radius: 8px;
-      padding: 8px 14px;
-      margin: 6px 0 14px;
+      padding: 7px 12px;
+      margin: 2px 0 14px;
       word-break: break-all;
     }
     .sucesso button { background: #fff; color: #111; border: 1px solid #111; }
 
-    footer { margin-top: 36px; font-size: 14px; color: var(--muted); }
+    footer { margin-top: 20px; font-size: 13px; color: var(--muted); line-height: 1.4; }
 
-    @media (max-width: 420px) {
-      h1 { font-size: 28px; }
-      .intro { font-size: 17px; }
-      main { padding: 24px 16px 56px; }
+    @media (min-width: 560px) {
+      main { padding: 32px 20px 56px; }
+      .topo { gap: 20px; margin-bottom: 20px; }
+      .logo { width: 130px; }
+      h1 { font-size: 30px; }
+      .intro p { font-size: 17px; margin-bottom: 12px; }
+      .como { margin: 20px 0 24px; }
+      .como summary { font-size: 16px; }
+      .como ul { font-size: 15px; }
+      .campo { margin-bottom: 18px; }
+      label, legend { font-size: 16px; }
+      textarea { min-height: 150px; }
+      .par { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      button { width: auto; min-width: 220px; }
+      footer { font-size: 14px; }
     }
   </style>
 </head>
 <body>
   <main>
-    <img class="logo" src="logo.png" alt="Frida &amp; Mina">
-    <h1>Canal de ouvidoria</h1>
-    <p class="intro">Um espaço para você nos contar o que precisa ser dito: uma sugestão, uma crítica, um problema com alguém ou com o ambiente de trabalho, ou algo que podemos fazer melhor. Queremos ouvir.</p>
+    <header class="topo">
+      <img class="logo" src="logo.png" alt="Frida &amp; Mina">
+      <h1>Canal de ouvidoria</h1>
+    </header>
 
-    <section class="como" aria-labelledby="como-titulo">
-      <h2 id="como-titulo">Como funciona</h2>
+    <div class="intro">
+      <p>A Frida &amp; Mina acredita que um bom ambiente de trabalho é seguro, respeitoso e agradável. Para isso, é fundamental que a nossa equipe se sinta à vontade para fazer críticas e sugestões à nossa maneira de trabalhar. Todo mundo é bem-vindo a conversar diretamente com as lideranças, mas criamos este canal para facilitar essa comunicação.</p>
+      <p>Este é um espaço onde você pode relatar qualquer tipo de problema, seja com alguém da equipe, com a gerência ou mesmo com a maneira como organizamos e gerenciamos o trabalho. É também um espaço para compartilhar sugestões de como podemos fazer as coisas de um jeito melhor.</p>
+      <p>Para a gente melhorar, precisamos saber o que precisa ser melhorado. Por isso, sua participação é tão importante.</p>
+    </div>
+
+    <details class="como" id="como" open>
+      <summary>Como funciona</summary>
       <ul>
-        <li>Você pode se identificar ou enviar de forma <strong>totalmente anônima</strong>. O nome é opcional.</li>
-        <li>Não pedimos e-mail nem login, e o sistema não grava seu IP nem dados do seu aparelho junto com a mensagem.</li>
-        <li>As mensagens são lidas apenas pela direção da Frida &amp; Mina.</li>
-        <li>Se quiser resposta, deixe um contato no campo indicado. Sem ele, não conseguimos responder.</li>
-        <li>Para manter o anonimato, evite detalhes que identifiquem você, como dia, turno ou situações que só você presenciou.</li>
+        <li>As mensagens são lidas apenas pela direção da Frida &amp; Mina (Fernanda e Thomas).</li>
+        <li>Você pode se identificar ou enviar o formulário de forma totalmente anônima. Colocar seu nome é opcional.</li>
         <li>Ninguém será penalizado por usar este canal.</li>
+        <li>Vale dizer que ao se identificar, você pode facilitar nossa compreensão da situação e, caso seja necessário, permite que a gente converse com você para buscar uma solução mais adequada para o problema.</li>
       </ul>
-    </section>
+    </details>
 
     <form id="form" novalidate>
-      <div class="campo">
-        <label for="tipo">Sobre o que é a sua mensagem?</label>
-        <select id="tipo" name="tipo" required aria-describedby="erro-tipo">
-          <option value="">Escolha uma opção</option>
-          <option>Assédio moral</option>
-          <option>Assédio sexual</option>
-          <option>Discriminação</option>
-          <option>Sobrecarga ou jornada de trabalho</option>
-          <option>Condições de trabalho ou segurança</option>
-          <option>Sugestão</option>
-          <option>Elogio</option>
-          <option>Outro</option>
-        </select>
+      <fieldset class="campo">
+        <legend>Assunto da mensagem</legend>
+        <div class="chips" id="chips" role="radiogroup" aria-describedby="erro-tipo">
+          <label class="chip"><input type="radio" name="tipo" value="Sugestão"><span>Sugestão</span></label>
+          <label class="chip"><input type="radio" name="tipo" value="Crítica"><span>Crítica</span></label>
+          <label class="chip"><input type="radio" name="tipo" value="Outro"><span>Outro</span></label>
+        </div>
         <p class="msg-erro" id="erro-tipo">Escolha o assunto da mensagem.</p>
-      </div>
+      </fieldset>
 
       <div class="campo">
         <label for="mensagem">Sua mensagem</label>
@@ -188,16 +230,18 @@
         <p class="msg-erro" id="erro-mensagem">Escreva a sua mensagem.</p>
       </div>
 
-      <div class="campo">
-        <label for="nome">Seu nome <span class="opcional">(opcional)</span></label>
-        <span class="dica">Deixe em branco para enviar de forma anônima.</span>
-        <input type="text" id="nome" name="nome" maxlength="120" autocomplete="off">
-      </div>
+      <div class="par">
+        <div class="campo">
+          <label for="nome">Seu nome <span class="opcional">(opcional)</span></label>
+          <span class="dica">Deixe em branco para ficar anônimo.</span>
+          <input type="text" id="nome" name="nome" maxlength="120" autocomplete="off">
+        </div>
 
-      <div class="campo">
-        <label for="contato">Contato para retorno <span class="opcional">(opcional)</span></label>
-        <span class="dica">Telefone ou e-mail, só se quiser receber uma resposta.</span>
-        <input type="text" id="contato" name="contato" maxlength="160" autocomplete="off">
+        <div class="campo">
+          <label for="contato">Contato <span class="opcional">(opcional)</span></label>
+          <span class="dica">Só se quiser receber uma resposta.</span>
+          <input type="text" id="contato" name="contato" maxlength="160" autocomplete="off">
+        </div>
       </div>
 
       <div class="isca" aria-hidden="true">
@@ -213,7 +257,7 @@
       <h2>Mensagem enviada</h2>
       <p>Obrigado por nos contar. Ela chegou até a direção.</p>
       <div id="bloco-protocolo">
-        <p>Se quiser acompanhar ou se referir a ela depois, guarde este código. Ele não identifica você:</p>
+        <p>Se quiser se referir a ela depois, guarde este código. Ele não identifica você:</p>
         <div class="protocolo" id="protocolo"></div>
       </div>
       <button type="button" id="outra">Enviar outra mensagem</button>
@@ -225,29 +269,45 @@
   </main>
 
   <script>
-    // Endereço do Apps Script (termina em /exec). Veja o passo a passo do script.
+    // Endereço do Apps Script (termina em /exec).
     var ENDPOINT = "https://script.google.com/a/macros/fridaemina.com.br/s/AKfycbxX4EHgD6nleDRkezo-dpD_QHdyvto_rFL4K8Er2Vkto1JhF-KtZHb01rXI4m6G6sMa/exec";
 
     var form = document.getElementById("form");
-    var tipo = document.getElementById("tipo");
+    var chips = document.getElementById("chips");
     var mensagem = document.getElementById("mensagem");
     var contador = document.getElementById("contador");
     var botao = document.getElementById("enviar");
     var areaStatus = document.getElementById("status");
     var sucesso = document.getElementById("sucesso");
+    var como = document.getElementById("como");
     var carregadoEm = Date.now();
 
-    mensagem.addEventListener("input", function () {
-      contador.textContent = mensagem.value.length + " / 5000";
-      marcar(mensagem, "erro-mensagem", false);
-    });
-    tipo.addEventListener("change", function () { marcar(tipo, "erro-tipo", false); });
+    // No celular, "Como funciona" começa recolhido para o formulário aparecer mais cedo.
+    if (window.matchMedia && window.matchMedia("(max-width: 559px)").matches) { como.open = false; }
+
+    function tipoSelecionado() {
+      var r = form.querySelector('input[name="tipo"]:checked');
+      return r ? r.value : "";
+    }
+
+    function marcarTipo(ativo) {
+      chips.classList.toggle("invalido", ativo);
+      document.getElementById("erro-tipo").classList.toggle("ativo", ativo);
+    }
 
     function marcar(campo, idErro, ativo) {
       campo.classList.toggle("invalido", ativo);
       document.getElementById(idErro).classList.toggle("ativo", ativo);
       campo.setAttribute("aria-invalid", ativo ? "true" : "false");
     }
+
+    mensagem.addEventListener("input", function () {
+      contador.textContent = mensagem.value.length + " / 5000";
+      marcar(mensagem, "erro-mensagem", false);
+    });
+    form.addEventListener("change", function (ev) {
+      if (ev.target && ev.target.name === "tipo") { marcarTipo(false); }
+    });
 
     function mostrarStatus(texto, erro) {
       areaStatus.textContent = texto;
@@ -258,11 +318,12 @@
       ev.preventDefault();
       mostrarStatus("", false);
 
-      var okTipo = tipo.value !== "";
+      var tipo = tipoSelecionado();
+      var okTipo = tipo !== "";
       var okMsg = mensagem.value.trim().length >= 5;
-      marcar(tipo, "erro-tipo", !okTipo);
+      marcarTipo(!okTipo);
       marcar(mensagem, "erro-mensagem", !okMsg);
-      if (!okTipo) { tipo.focus(); return; }
+      if (!okTipo) { form.querySelector('input[name="tipo"]').focus(); return; }
       if (!okMsg) { mensagem.focus(); return; }
 
       if (ENDPOINT.indexOf("COLE_AQUI") === 0) {
@@ -274,7 +335,7 @@
       botao.textContent = "Enviando…";
 
       var dados = {
-        tipo: tipo.value,
+        tipo: tipo,
         mensagem: mensagem.value.trim(),
         nome: document.getElementById("nome").value.trim(),
         contato: document.getElementById("contato").value.trim(),
